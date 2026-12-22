@@ -5558,12 +5558,6 @@ html, body {
         <button class="corner-gear-btn" id="btnMenuSettings" aria-label="Settings" title="Settings">
           <svg class="gear-svg" viewBox="-2 -2 28 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
         </button>
-
-        <div class="hm-profile">
-          <span class="hm-lvl" id="hmLevel">1</span>
-          <span class="hm-who"><b>PLAYER</b><span class="hm-xp"><i id="hmXp"></i></span></span>
-          <span class="hm-coin"><i></i><b id="hmCoins">0</b></span>
-        </div>
         <div class="native-title-center">
           <div class="hero-crest native-crest">
             <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -5605,7 +5599,6 @@ html, body {
               <button class="resume-discard" id="btnDiscardSave" title="Discard saved match" aria-label="Discard saved match">×</button>
             </div>
           </div>
-          <div class="hm-cards"><button type="button" class="hm-card" data-go="btnModeQuick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg><span>QUICK MATCH</span></button><button type="button" class="hm-card" data-go="btnModeTournament"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4h8v6a4 4 0 01-8 0zM8 6H4c0 4 2 5 4 5M16 6h4c0 4-2 5-4 5M12 14v5M8 21h8"/></svg><span>TOURNAMENT</span></button><button type="button" class="hm-card" data-go="btnMenuRecords"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V11M12 20V4M20 20v-6"/></svg><span>CAREER</span></button></div>
         </div>
       </div>
 
@@ -7564,13 +7557,6 @@ html, body {
     }
 
     syncCareerUI() {
-      const c = this.career, el = id => document.getElementById(id);
-      if (c && el('hmLevel')) {
-        const xp = c.matches * 50 + c.wins * 100 + c.runs + c.wickets * 20;
-        el('hmLevel').textContent = 1 + Math.floor(xp / 500);
-        el('hmXp').style.width = (xp % 500) / 5 + '%';
-        el('hmCoins').textContent = (c.wins * 100 + c.runs + c.wickets * 20 + c.trophies * 1000).toLocaleString('en-US');
-      }
       // Top lobby career bar removed per user request; career stats remain persisted in storage.
     }
 
@@ -13747,21 +13733,13 @@ html, body {
 
 <style>
 #menuHome.hidden{display:none!important}
-.hm-profile{position:absolute;z-index:6;top:calc(env(safe-area-inset-top,0px) + 26px);left:84px;right:84px;max-width:340px;margin:0 auto;display:flex;align-items:center;gap:7px;padding:5px 7px;border-radius:30px;background:rgba(8,16,30,.85);border:1px solid rgba(250,204,21,.35);color:#fff;font:700 10px 'Chakra Petch',sans-serif}
-.hm-lvl{width:30px;height:30px;flex:none;border-radius:50%;display:grid;place-items:center;font-size:14px;color:#1c1300;background:linear-gradient(#fde68a,#f59e0b)}
-.hm-who{flex:1;min-width:0;text-align:left}.hm-xp{display:block;height:5px;margin-top:3px;border-radius:5px;background:#1e293b;overflow:hidden}.hm-xp i{display:block;height:100%;width:0;background:#22d3ee}
-.hm-coin{display:flex;align-items:center;gap:4px;font-size:11px}.hm-coin i{width:13px;height:13px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff3b0,#d99a0b)}
-.hm-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;width:min(340px,90vw);margin:18px auto 0;position:relative;z-index:3}
-.hm-card{display:flex;flex-direction:column;align-items:center;gap:6px;padding:11px 3px;border-radius:14px;border:1px solid rgba(103,232,249,.35);border-bottom-width:4px;background:linear-gradient(#16304d,#0b1628);color:#fff;font:700 10px 'Chakra Petch',sans-serif;cursor:pointer}
-.hm-card svg{width:24px;height:24px;color:#facc15}
 button:active{filter:brightness(1.18);scale:.96}
 #menuHome:not(.hidden),.android-subpage:not(.hidden){animation:hmIn .22s ease-out}
 @keyframes hmIn{from{opacity:0;translate:0 14px}}
-@media (max-height:520px){.hm-cards{margin-top:8px}.hm-card{flex-direction:row;justify-content:center;padding:6px}.hm-card svg{width:16px;height:16px}}
+@media (max-height:520px){}
 @media (prefers-reduced-motion:reduce){#menuHome:not(.hidden),.android-subpage:not(.hidden){animation:none}}
 </style>
 <script>
-document.querySelectorAll('.hm-card').forEach(b => b.addEventListener('click', () => document.getElementById(b.dataset.go).click()));
 document.addEventListener('pointerdown', e => {
   if (!e.target.closest('#menuHome button, .android-subpage button') || !window.AndroidFX) return;
   AndroidFX._userTapped = true; AndroidFX.vibrate(12);
